@@ -66,8 +66,9 @@ Full guide: **[cluslev.com/docs](https://cluslev.com/docs/)**
   phpMyAdmin, Redis and PostgreSQL.
 - **Terminal:** PowerShell with the active PHP, Composer, Node and database tools on `PATH`.
 - **Logs:** everything CLUSLEV did, plus each service's own log.
-- **Coming from Laragon?** CLUSLEV uses different ports (web 8088/8443, MySQL 3307,
-  PostgreSQL 5433, Redis 6380), so both can run side by side while you move over.
+- **Switching from another setup?** Import your existing projects and MySQL databases.
+  CLUSLEV uses its own ports (web 8088/8443, MySQL 3307, PostgreSQL 5433, Redis 6380),
+  so it can run next to your current setup while you move over.
 
 Everything lives in one folder:
 
