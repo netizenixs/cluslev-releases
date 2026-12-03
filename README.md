@@ -66,6 +66,9 @@ Full guide: **[cluslev.com/docs](https://cluslev.com/docs/)**
   phpMyAdmin, Redis and PostgreSQL.
 - **Terminal:** PowerShell with the active PHP, Composer, Node and database tools on `PATH`.
 - **Logs:** everything CLUSLEV did, plus each service's own log.
+- **AI assistants (MCP):** Claude, Cursor, VS Code and other AI tools can use CLUSLEV
+  to see your projects, start services, create databases and read logs.
+  [How to connect yours ↓](#use-it-with-your-ai-assistant)
 - **Switching from another setup?** Import your existing projects and MySQL databases.
   CLUSLEV uses its own ports (web 8088/8443, MySQL 3307, PostgreSQL 5433, Redis 6380),
   so it can run next to your current setup while you move over.
@@ -80,6 +83,33 @@ C:\cluslev\
 ├── etc\    generated configs and SSL certificates
 └── logs\   service logs
 ```
+
+## Use it with your AI assistant
+
+CLUSLEV speaks **MCP** (Model Context Protocol). Open **Settings → AI assistants** in
+CLUSLEV, pick your AI app and click **Copy**: the line already has the right path to
+`cluslev.exe`. For example, in Claude Code:
+
+```powershell
+claude mcp add --scope user cluslev -- "C:\cluslev\cluslev.exe" --mcp
+```
+
+For Claude Desktop, Cursor or Windsurf, add this to the app's MCP settings file:
+
+```json
+{ "mcpServers": { "cluslev": { "command": "C:\\cluslev\\cluslev.exe", "args": ["--mcp"] } } }
+```
+
+Then ask things like *"create a Laravel project called shop with a database"* or
+*"why does shop.test show a 502?"*. The assistant can list projects, add a folder as
+a project, start, stop or restart services, create databases, fill in a project's
+`.env` database settings, read logs and run quick version checks.
+
+- Only programs on your computer can connect, and each request needs a random key.
+- It can't run other commands or delete databases through CLUSLEV.
+- One switch in Settings turns it off.
+
+Details: [cluslev.com/docs/#ai](https://cluslev.com/docs/#ai)
 
 ## Free and Pro
 
