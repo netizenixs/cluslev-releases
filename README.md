@@ -62,12 +62,16 @@ Full guide: **[cluslev.com/docs](https://cluslev.com/docs/)**
 - **Services:** Nginx, PHP (FastCGI worker pools), MySQL/MariaDB, PostgreSQL and Redis,
   started and stopped from the Dashboard or the notification-area icon.
 - **Databases:** create, list and drop databases, plus phpMyAdmin.
+- **Backups:** save a database (or all of them) as a `.sql` file, and your configuration
+  (settings, generated configs, SSL certificates, each project's `.env`) as a zip, from the
+  Databases page, Settings or the notification-area menu.
 - **Package Center:** download other versions of PHP, MariaDB, Nginx, Node.js, Composer,
   phpMyAdmin, Redis and PostgreSQL.
 - **Terminal:** PowerShell with the active PHP, Composer, Node and database tools on `PATH`.
 - **Logs:** everything CLUSLEV did, plus each service's own log.
-- **AI assistants (MCP):** Claude, Cursor, VS Code and other AI tools can use CLUSLEV
-  to see your projects, start services, create databases and read logs.
+- **AI assistants (MCP):** Claude, OpenAI Codex, Gemini, VS Code, Cursor, LM Studio and
+  other AI tools can use CLUSLEV to see your projects, start services, create and back up
+  databases, back up your configuration and read logs.
   [How to connect yours ↓](#use-it-with-your-ai-assistant)
 - **Switching from another setup?** Import your existing projects and MySQL databases.
   CLUSLEV uses its own ports (web 8088/8443, MySQL 3307, PostgreSQL 5433, Redis 6380),
@@ -81,7 +85,8 @@ C:\cluslev\
 ├── www\    your projects  →  name.test
 ├── data\   database files and CLUSLEV's own settings
 ├── etc\    generated configs and SSL certificates
-└── logs\   service logs
+├── logs\   service logs
+└── backups\ database dumps and configuration backups (when you make them)
 ```
 
 ## Use it with your AI assistant
@@ -94,7 +99,10 @@ CLUSLEV, pick your AI app and click **Copy**: the line already has the right pat
 claude mcp add --scope user cluslev -- "C:\cluslev\cluslev.exe" --mcp
 ```
 
-For Claude Desktop, Cursor or Windsurf, add this to the app's MCP settings file:
+Claude Desktop, Gemini CLI, Cursor, Windsurf, Cline, JetBrains AI and LM Studio (local
+models) take this JSON in their MCP settings file. VS Code uses `"servers"` with
+`"type": "stdio"`, and Codex CLI uses TOML. Settings shows the exact line for each, plus a
+**Custom** option for any other MCP app.
 
 ```json
 { "mcpServers": { "cluslev": { "command": "C:\\cluslev\\cluslev.exe", "args": ["--mcp"] } } }
@@ -102,8 +110,9 @@ For Claude Desktop, Cursor or Windsurf, add this to the app's MCP settings file:
 
 Then ask things like *"create a Laravel project called shop with a database"* or
 *"why does shop.test show a 502?"*. The assistant can list projects, add a folder as
-a project, start, stop or restart services, create databases, fill in a project's
-`.env` database settings, read logs and run quick version checks.
+a project, start, stop or restart services, create databases, back up databases (to
+`.sql` files) and its configuration (to a zip), fill in a project's `.env` database
+settings, read logs and run quick version checks.
 
 - Only programs on your computer can connect, and each request needs a random key.
 - It can't run other commands or delete databases through CLUSLEV.
