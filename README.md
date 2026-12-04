@@ -61,10 +61,14 @@ Full guide: **[cluslev.com/docs](https://cluslev.com/docs/)**
 - **Projects & `.test` domains:** every folder in `www` is served at the same time by one Nginx.
 - **Services:** Nginx, PHP (FastCGI worker pools), MySQL/MariaDB, PostgreSQL and Redis,
   started and stopped from the Dashboard or the notification-area icon.
-- **Databases:** create, list and drop databases, plus phpMyAdmin.
+- **Databases:** create, list and drop databases, plus phpMyAdmin. **Import** a `.sql`,
+  `.sql.gz` or `.zip` file straight into a database: no size limit, and much faster than
+  phpMyAdmin. MySQL runs with development settings (no binary log), so imports and writes
+  are up to 10 times faster.
 - **Backups:** save a database (or all of them) as a `.sql` file, and your configuration
   (settings, generated configs, SSL certificates, each project's `.env`) as a zip, from the
-  Databases page, Settings or the notification-area menu.
+  Databases page, Settings or the notification-area menu. **Restore** puts a database
+  backup back in one click.
 - **Package Center:** download other versions of PHP, MariaDB, Nginx, Node.js, Composer,
   phpMyAdmin, Redis and PostgreSQL.
 - **Terminal:** PowerShell with the active PHP, Composer, Node and database tools on `PATH`.
